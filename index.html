@@ -221,6 +221,13 @@ p{margin:0}
 .meter .seg i.f{background:var(--blue)}
 .meter span{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .f-row.top h3{color:var(--blue-ink)}
+.fx .f-row{grid-template-columns:190px 220px minmax(0,1fr) minmax(0,1fr);padding:14px 0}
+.fx .f-row h3{font-size:36px}
+.fx .f-row p{font-size:16.5px}
+.fx .mac{color:var(--soft)}
+.fx .mac b{display:block;font:500 12px/1.3 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:4px}
+.fx .f-row.th{padding:0 0 10px}
+.fx{margin-top:28px}
 
 /* ---------- 9 · rivalry ---------- */
 .riv{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:auto}
@@ -575,89 +582,18 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
   </div></div>
 </section>
 
-<!-- 7 · macro -->
-<section class="slide" data-where="02 · External · The macro factors" aria-label="Four outside factors changed the industry">
+<!-- 8 · macro + five forces -->
+<section class="slide" data-where="02 · External · Macro factors and Five Forces" aria-label="Macro changes made all five forces push against GoPro">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <p class="eyebrow" data-in>2.1 · Macro environment</p>
-    <h2 data-split>Four outside factors changed the industry</h2>
-    <div class="macro">
-      <div class="mc glass" data-in>
-        <p class="label">Political</p><h3>Tariffs and the US block on DJI</h3>
-        <div class="big">$20M</div>
-        <p>US tariff costs GoPro absorbed in 2025. The price increases then hurt camera sales</p>
-        <p>DJI has been on the FCC Covered List since Dec 2025, so its new products can’t be sold in the US. DJI puts the loss at over $1.5B</p>
-      </div>
-      <div class="mc blue" data-in>
-        <p class="label">Economic and technological</p><h3>AI data centers took the memory</h3>
-        <div class="big">×2.3</div>
-        <p>NAND flash price in Q1 2026 vs the quarter before. DRAM went up 82.7%</p>
-        <p>Every camera needs memory, and the smallest producer has the least buying power</p>
-      </div>
-      <div class="mc glass" data-in>
-        <p class="label">Technological</p><h3>DJI ships faster and cheaper</h3>
-        <p style="margin-top:auto">DJI uses the same technology and factories for drones, gimbals and cameras</p>
-        <p>Phones took casual filming years ago. Today they mostly put a cap on prices, since growth is in mounted, rugged and 360° use</p>
-      </div>
-      <div class="mc glass" data-in>
-        <p class="label">Legal</p><h3>Patents</h3>
-        <div class="big">Feb 2026</div>
-        <p>The US ITC upheld GoPro’s HERO design patent. Insta360’s redesigned cameras fall outside it</p>
-        <p>The exclusion order only covers older designs</p>
-      </div>
-    </div>
-  </div></div>
-</section>
-
-<!-- 8 · five forces -->
-<section class="slide" data-where="02 · External · Porter’s Five Forces" aria-label="All five forces push against GoPro">
-  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <p class="eyebrow" data-in>2.2 · Porter’s Five Forces</p>
+    <p class="eyebrow" data-in>02 · Macro environment and Porter’s Five Forces</p>
     <h2 data-split>All five forces push against GoPro</h2>
-    <div class="forces">
+    <div class="forces fx">
       <div class="f-row th" data-in><span class="label">Force</span><span class="label">Pressure</span><span class="label">Evidence</span><span class="label">Macro driver</span></div>
-      <div class="f-row top" data-in><h3>Rivalry</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><span>Very high</span></div><p>DJI 66% and Insta360 13%, GoPro only 18%. Insta360 made ~$1.44B in 2025 (+77%)</p><span class="drv">Technological</span></div>
-      <div class="f-row top" data-in><h3>Suppliers</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><span>Very high</span></div><p>Memory 2.3× dearer in one quarter. In Q1 2026, a $24.5M charge on component commitments and 4.3% gross margin</p><span class="drv">Economic, technological</span></div>
-      <div class="f-row" data-in><h3>Buyers</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span>High</span></div><p>Top ten customers (mostly retailers) were 49% of 2025 revenue. Retail fell 48% in Q2 2026</p><span class="drv">Political (tariffs)</span></div>
-      <div class="f-row" data-in><h3>New entrants</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span>High</span></div><p>DJI and Insta360 took the lead in three years. At CES 2026 even Dreame, a robot-vacuum brand, showed action cameras</p><span class="drv">Technological</span></div>
-      <div class="f-row" data-in><h3>Substitutes</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i></i><i></i></span><span>Medium</span></div><p>Smartphones cap the price of action cameras, not the size of the market</p><span class="drv">Technological</span></div>
-    </div>
-  </div></div>
-</section>
-
-<!-- 9 · rivalry -->
-<section class="slide" data-where="02 · External · Rivalry" aria-label="DJI and Insta360 beat GoPro with better cameras">
-  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <p class="eyebrow" data-in>2.2 · Rivalry, the force that matters most</p>
-    <h2 data-split>DJI and Insta360 beat GoPro<br>with better cameras</h2>
-    <div class="riv">
-      <div class="glass chip" data-in>
-        <p class="label">GoPro’s processor</p>
-        <h3>The same GP2 chip from 2021 to 2026</h3>
-        <div class="tl">
-          <div>2021<b>HERO10 · GP2</b></div><div>2022<b>GP2</b></div><div>2023<b>GP2</b></div><div>2024<b>GP2</b></div><div>2025<b>GP2</b></div><div class="gp3">2026<b>GP3</b></div>
-        </div>
-        <p>GoPro itself said the GP2 was weak in low light. That held it back in a premium segment of 2 to 2.5 million cameras a year. Rivals also fixed overheating and low light first</p>
-      </div>
-      <div class="riv-side">
-        <div class="blue" data-in><b>$349</b><p>DJI’s flagship at launch. HERO13 Black and Insta360 Ace Pro 2 cost $399.99</p></div>
-        <div class="glass" data-in><b>75%</b><p>Insta360’s world share in 360° cameras, Q3 2025</p></div>
-        <div class="glass" data-in><b>&gt;2×</b><p>Insta360’s 2025 revenue vs GoPro’s</p></div>
-      </div>
-    </div>
-  </div></div>
-</section>
-
-<!-- 10 · wrong outside -->
-<section class="slide" data-where="02 · External · What GoPro got wrong" aria-label="GoPro's mistakes outside the company">
-  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <div class="wrong-head">
-      <div><p class="eyebrow" data-in>2.3 · What GoPro got wrong outside</p><h2 data-split>GoPro fought its rivals in court</h2></div>
-      <div class="stat" data-in><b>−51.7%</b><p>cameras shipped in Q2 2026 vs a year before, with DJI already blocked in the US</p></div>
-    </div>
-    <div class="wrong c3">
-      <div class="w glass" data-in><span class="n">1</span><h3>It used lawyers and governments</h3><p>The patent case left Insta360’s current cameras on sale. The DJI block didn’t help sales either</p></div>
-      <div class="w glass" data-in><span class="n">2</span><h3>Too dependent on retailers</h3><p>Half of revenue comes from ten customers, so any cut in orders hits right away</p></div>
-      <div class="w glass" data-in><span class="n">3</span><h3>It left 360° and mini cameras to Insta360</h3><p>Insta360 made them its main business. GoPro stayed with the classic box</p></div>
+      <div class="f-row top" data-in><h3>Rivalry</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><span>Very high</span></div><p>DJI 66% and Insta360 13%, GoPro only 18%. Insta360 made ~$1.44B in 2025 (+77%)</p><p class="mac"><b>Technological, legal</b>DJI shares tech across drones, gimbals and cameras. The ITC patent ruling left Insta360’s redesigns on sale</p></div>
+      <div class="f-row top" data-in><h3>Suppliers</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><span>Very high</span></div><p>A $24.5M charge on component commitments and 4.3% gross margin in Q1 2026</p><p class="mac"><b>Economic, technological</b>AI data centers took the memory. NAND ×2.3 in one quarter, DRAM +82.7%</p></div>
+      <div class="f-row" data-in><h3>Buyers</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span>High</span></div><p>Top ten customers (mostly retailers) were 49% of 2025 revenue. Retail fell 48% in Q2 2026</p><p class="mac"><b>Political</b>$20M of US tariffs in 2025 pushed prices up. DJI is on the FCC Covered List since Dec 2025</p></div>
+      <div class="f-row" data-in><h3>New entrants</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span>High</span></div><p>DJI and Insta360 took the lead in three years</p><p class="mac"><b>Technological</b>At CES 2026 even Dreame, a robot-vacuum brand, showed action cameras</p></div>
+      <div class="f-row" data-in><h3>Substitutes</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i></i><i></i></span><span>Medium</span></div><p>Smartphones cap the price of action cameras, not the size of the market</p><p class="mac"><b>Technological</b>Growth is in mounted, rugged and 360° use, where phones can’t go</p></div>
     </div>
   </div></div>
 </section>
@@ -694,40 +630,6 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
       <p data-in><b>Rare</b>We found no similar opt-in program at DJI or Insta360</p>
       <p data-in><b>Costly to imitate</b>It took years of uploads and needs users’ consent</p>
       <p data-in><b>Organized</b>Subscribers opt in, then GoPro licenses the footage</p>
-    </div>
-  </div></div>
-</section>
-
-<!-- 17 · SWOT -->
-<section class="slide" data-where="04 · Synthesis · SWOT" aria-label="SWOT">
-  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <p class="eyebrow" data-in>04 · Synthesis</p>
-    <h2 data-split>GoPro’s rivals simply moved faster</h2>
-    <div class="swot">
-      <span></span><span class="ax col" data-in>Helpful</span><span class="ax col" data-in>Harmful</span>
-      <span class="ax row" data-in>Inside</span>
-      <div class="qd qs glass" data-in><h3>Strengths</h3><ul><li>A brand that names the category</li><li>2,500+ patents</li><li>2.36M subscribers, 69% attach rate</li><li>13M+ hours of user video</li><li>The new GP3 processor</li></ul></div>
-      <div class="qd qw glass" data-in><h3>Weaknesses</h3><ul><li>Five years on one processor</li><li>A slow launch cycle</li><li>Dependence on a few retailers</li><li>Losses and a going-concern warning</li></ul></div>
-      <span class="ax row" data-in>Outside</span>
-      <div class="qd qo glass" data-in><h3>Opportunities</h3><ul><li class="key">AI companies paying for real-world video</li><li>The US block on DJI</li><li>Pro, government and defense customers</li><li>The category still grows ~12% a year</li></ul></div>
-      <div class="qd qt glass" data-in><h3>Threats</h3><ul><li>DJI’s and Insta360’s speed and scale</li><li>Memory prices pushed up by AI data centers</li><li>Tariffs</li><li>Smartphones capping prices</li></ul></div>
-    </div>
-  </div></div>
-</section>
-
-<!-- 18 · the question that remains -->
-<section class="slide final" data-where="04 · Synthesis · The question that remains" aria-label="Which strategy can still work for GoPro?">
-  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <p class="eyebrow" data-in>04 · The question that remains</p>
-    <h2 data-split>Which strategy can still<br><em>work for GoPro?</em></h2>
-    <p class="stmt" data-in>The one thing rivals can’t copy is the archive of user video. Our analysis explains the past. What happens next depends on how DJI and Insta360 react, and on things nobody controls</p>
-    <div class="cond" data-in>
-      <span class="label">Conditions</span>
-      <span class="pill">The DJI block</span><span class="pill">Memory prices</span><span class="pill">The value of AI training data</span>
-    </div>
-    <div class="blue next" data-in>
-      <div><p class="label">Next, part 2</p><h3>We test GoPro’s strategic options in a simulation</h3></div>
-      <span class="go" aria-hidden="true">→</span>
     </div>
   </div></div>
 </section>
