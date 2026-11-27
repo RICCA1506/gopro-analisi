@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoPro · How the Inventor Lost Its Market</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Same system as the Business Model Canvas deck (night, Anybody/Geist, GoPro blue, viewfinder HUD),
+   but every slide sits on plain black: no photography in the analysis part. */
+:root{
+  --night:#000;
+  --panel:#0B0F12;
+  --white:#F3F6F7;
+  --blue:#00A8E8;
+  --blue-ink:#7FD3F5;
+  --rec:#FF3B30;
+  --ink:#03080C;
+  --mute:rgba(243,246,247,.62);
+  --soft:rgba(243,246,247,.86);
+  --line:rgba(243,246,247,.16);
+  --display:"Anybody","Arial Narrow",Impact,sans-serif;
+  --body:"Geist","Helvetica Neue",Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --s:1;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--white);font:400 17px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+::selection{background:var(--blue);color:var(--ink)}
+
+/* ---------- deck ---------- */
+.deck{position:fixed;inset:0;overflow:hidden;background:var(--night)}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:var(--night)}
+.slide.on{visibility:visible}
+.stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;transform:scale(var(--s));transform-origin:50% 50%}
+.content{position:absolute;inset:0;padding:118px 96px 96px;display:flex;flex-direction:column}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;font-weight:900;font-stretch:60%;line-height:.86;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:104px}
+h3{font-size:30px;font-weight:800;font-stretch:72%;line-height:.95;letter-spacing:.01em}
+p{margin:0}
+.eyebrow{font:500 15px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue-ink);margin:0 0 22px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:var(--blue);flex:none}
+.lede{font-size:27px;line-height:1.3;color:var(--soft);max-width:34ch;margin-top:22px}
+.label{font:500 13px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mute)}
+.badge{display:inline-block;margin-right:8px;background:var(--blue);color:var(--ink);font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:4px;vertical-align:3px}
+.badge.red{background:var(--rec);color:#fff}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.blue{background:var(--blue);color:var(--ink);border-radius:20px}
+.blue .label{color:#073449}
+.hl{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.warn{box-shadow:inset 0 0 0 1.5px var(--rec)}
+.big{font:900 136px/.8 var(--display);font-stretch:56%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.src{position:absolute;left:96px;bottom:64px;font:500 11.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(243,246,247,.45)}
+.cap{display:inline-flex;align-items:center;gap:9px;padding:9px 14px 9px 11px;border-radius:999px;background:rgba(243,246,247,.07);color:var(--soft);font:500 12px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.cap i{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:none}
+.ln-mask{padding-block:.06em;margin-block:-.06em}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px}
+.head .lede{margin-top:0;padding-bottom:8px;text-align:right;max-width:26ch}
+.arrow{color:var(--blue)}
+.up{color:var(--blue-ink)}.down{color:var(--rec)}
+
+/* ---------- HUD: the screen is a viewfinder ---------- */
+.hud{position:fixed;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:clamp(16px,3vw,44px);color:#fff;pointer-events:none}
+.hud a,.hud button{pointer-events:auto}
+.hud-top{top:0;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+.hud-bot{bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.brand{all:unset;cursor:pointer;font:900 24px/1 var(--display);font-stretch:66%;letter-spacing:.03em;text-transform:uppercase}
+.brand:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.prog{display:flex;gap:3px}
+.prog button{all:unset;cursor:pointer;width:18px;height:10px;border:1px solid rgba(255,255,255,.5);border-radius:2px;transition:background .35s,border-color .35s}
+.prog button.sec{margin-left:9px}
+.prog button.done{background:rgba(255,255,255,.5)}
+.prog button.on{background:var(--blue);border-color:var(--blue)}
+.prog button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.count{font:500 12px/1 var(--mono);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.rec{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.rec i,.loader-meta i{width:9px;height:9px;border-radius:50%;background:var(--rec);animation:blink 1.2s steps(2,start) infinite}
+.where{opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.spec{display:flex;align-items:center;gap:12px}
+.navb{all:unset;cursor:pointer;width:34px;height:28px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.4);border-radius:14px;font:500 14px/1 var(--mono);transition:background .3s,color .3s,border-color .3s}
+.navb:hover{background:#fff;color:var(--ink);border-color:#fff}
+.navb:disabled{opacity:.3;cursor:default;background:none;color:#fff}
+.batt{width:26px;height:12px;border:1.5px solid currentColor;border-radius:3px;position:relative;padding:1.5px;display:flex;gap:1.5px}
+.batt::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:3px;background:currentColor;border-radius:0 1px 1px 0}
+.batt i{flex:1;background:currentColor;border-radius:1px}
+.batt i.low{background:var(--rec)}
+@keyframes blink{to{visibility:hidden}}
+@media (max-width:860px){.where,.res,.batt,.prog{display:none}}
+
+/* viewfinder corners on every slide */
+.vf i{position:absolute;width:26px;height:26px;border:1.5px solid rgba(243,246,247,.22)}
+.vf i:nth-child(1){top:74px;left:40px;border-right:0;border-bottom:0}
+.vf i:nth-child(2){top:74px;right:40px;border-left:0;border-bottom:0}
+.vf i:nth-child(3){bottom:74px;left:40px;border-right:0;border-top:0}
+.vf i:nth-child(4){bottom:74px;right:40px;border-left:0;border-top:0}
+
+/* loader */
+.loader{display:none}
+.js .loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--night);color:var(--white);animation:loaderSafety .01s 6s forwards}
+@keyframes loaderSafety{to{visibility:hidden;opacity:0}}
+.loader-frame{position:absolute;left:50%;top:50%;width:min(64vw,560px);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.loader-frame i{position:absolute;width:30px;height:30px;border:2px solid var(--blue)}
+.loader-frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.loader-frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.loader-frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.loader-frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.loader-count{font:900 clamp(72px,11vw,150px)/1 var(--display);font-stretch:58%;font-variant-numeric:tabular-nums}
+.loader-meta{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);transform:translateX(-50%);display:flex;gap:12px;align-items:center;white-space:nowrap;font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8D979E}
+
+/* ---------- 1 · title ---------- */
+.hero .content{justify-content:flex-end;padding-bottom:84px}
+.hero .eyebrow{color:var(--white)}
+.hero-body{display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
+.hero h1{font-size:440px;line-height:.76;font-stretch:56%;letter-spacing:-.025em;margin-left:-.035em;clip-path:inset(-30% -5% 0 -5%)}
+.fit{width:max-content;max-width:none;white-space:nowrap}
+.ch{display:inline-block}
+.hero-copy{width:380px;flex:none;padding-bottom:10px}
+.hero .sub{font:900 54px/.9 var(--display);font-stretch:60%;text-transform:uppercase;margin-bottom:22px;text-wrap:balance}
+.hero .sub em{font-style:normal;color:var(--blue-ink)}
+.hero .meta{font:500 13px/1.75 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:rgba(243,246,247,.74)}
+.authors{list-style:none;margin:18px 0 0;padding:0;font:500 18px/1.5 var(--body);color:var(--soft)}
+.hero .cap{position:absolute;right:96px;top:112px}
+
+/* ---------- section dividers ---------- */
+.divider .content{justify-content:center}
+.divider .num{font:900 400px/.76 var(--display);font-stretch:56%;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:2px var(--blue);margin:0 0 30px -12px}
+.divider h2{font-size:120px;max-width:13ch}
+.divider .lede{max-width:40ch}
+.divider .num-wrap{display:flex;align-items:flex-end;gap:60px}
+
+/* ---------- 2 · share collapse ---------- */
+.share{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;margin-top:auto;align-items:end}
+.collapse{display:flex;align-items:flex-end;gap:26px}
+.collapse .big{font-size:190px}
+.collapse .from{color:rgba(243,246,247,.32)}
+.collapse .to{color:var(--blue-ink)}
+.collapse .arrow{font:900 90px/1 var(--display);font-stretch:56%;padding-bottom:18px}
+.share .label{margin-top:22px}
+.bars{display:grid;gap:16px;padding:28px 30px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:18px;align-items:center}
+.bar span{font:600 19px/1 var(--body)}
+.bar b{font:900 40px/1 var(--display);font-stretch:58%;text-align:right;font-variant-numeric:tabular-nums}
+.bar .track{height:26px;border-radius:5px;background:rgba(243,246,247,.07);overflow:hidden}
+.bar .track i{display:block;height:100%;width:calc(var(--v) * 1%);background:rgba(243,246,247,.4);border-radius:5px;transform-origin:left}
+.bar.me .track i{background:var(--blue)}
+.bar.me span,.bar.me b{color:var(--blue-ink)}
+.japan{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
+.japan b{font:900 44px/1 var(--display);font-stretch:58%}
+
+/* ---------- 3 · two-column contrast ---------- */
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+.contrast > div{padding:30px 34px 34px}
+.contrast h3{font-size:44px;font-weight:900;font-stretch:58%;margin:8px 0 24px}
+.kpis{display:grid;gap:0}
+.kpi{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.blue .kpi{border-color:rgba(3,8,12,.22)}
+.kpi b{font:900 76px/.85 var(--display);font-stretch:56%;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi p{font-size:19px;line-height:1.3}
+.glass .kpi p{color:var(--soft)}
+
+/* ---------- 4 · brand / price ---------- */
+.price-row{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;margin-top:44px}
+.price-card{padding:30px 34px}
+.price-card .big{font-size:170px;margin:14px 0 12px}
+.price-card p:last-child{font-size:19px;color:var(--soft)}
+.price-card.blue p:last-child{color:var(--ink);font-weight:600}
+.vs-mark{font:900 60px/1 var(--display);font-stretch:58%;color:var(--mute)}
+.brand-foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+.brand-foot p{padding-left:18px;border-left:3px solid var(--blue);font-size:21px;color:var(--soft)}
+.brand-foot b{color:var(--white);font-weight:600}
+
+/* ---------- 5 · the deal ---------- */
+.deal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-top:auto}
+.deal > div{padding:28px 32px 30px;display:flex;flex-direction:column}
+.deal h3{font-size:44px;font-weight:900;font-stretch:58%;margin:8px 0 6px}
+.deal .what{font-size:18px;color:var(--soft)}
+.blue .what{color:var(--ink)}
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:1.5px solid rgba(3,8,12,.3)}
+.terms div{padding:18px 16px 0 0}
+.terms div + div{padding-left:16px;border-left:1px solid rgba(3,8,12,.22)}
+.terms b{display:block;font:900 64px/.85 var(--display);font-stretch:56%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.terms span{display:block;margin-top:8px;font-size:15.5px;font-weight:600;line-height:1.25}
+.deadline{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:14px;font:600 15px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.deadline i{width:10px;height:10px;border-radius:50%;background:var(--ink);flex:none}
+.q3 .row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.q3 .row b{font:900 64px/.85 var(--display);font-stretch:56%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q3 .row p{font-size:18px;color:var(--soft)}
+.q3 .alarm{margin-top:auto;padding:16px 18px;border-radius:12px;background:rgba(255,59,48,.12);display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.35}
+.q3 .alarm i{width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--rec);flex:none;animation:blink 1.2s steps(2,start) infinite}
+
+/* ---------- 7 · macro ---------- */
+.macro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:auto}
+.mc{padding:24px 24px 26px;display:flex;flex-direction:column;min-height:440px}
+.mc .label{color:var(--blue-ink)}
+.mc h3{font-size:42px;font-weight:900;font-stretch:58%;margin:12px 0 0}
+.mc .big{font-size:100px;margin:auto 0 12px;color:var(--white)}
+.mc.blue .big,.mc.blue h3,.mc.blue p{color:var(--ink)}
+.mc p{font-size:17px;line-height:1.38;color:var(--soft)}
+.mc p + p{margin-top:10px}
+.mc.blue p{font-weight:500}
+.left-out{margin-top:16px}
+
+/* ---------- 8 · five forces ---------- */
+.forces{margin-top:auto;display:grid}
+.f-row{display:grid;grid-template-columns:230px 250px minmax(0,1fr) 220px;gap:28px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.f-row.th{padding:0 0 12px;border-top:0}
+.f-row h3{font-size:40px;font-weight:900;font-stretch:58%}
+.f-row p{font-size:18px;line-height:1.35;color:var(--soft)}
+.f-row .drv{font:500 13px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.meter{display:flex;align-items:center;gap:14px}
+.meter .seg{display:flex;gap:4px}
+.meter .seg i{width:30px;height:14px;border-radius:3px;background:rgba(243,246,247,.12)}
+.meter .seg i.f{background:var(--blue)}
+.meter span{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.f-row.top h3{color:var(--blue-ink)}
+
+/* ---------- 9 · rivalry ---------- */
+.riv{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:auto}
+.chip{padding:28px 32px 30px}
+.chip h3{font-size:44px;font-weight:900;font-stretch:58%;margin:8px 0 26px}
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:24px}
+.tl div{position:relative;padding-top:30px;font:500 14px/1.3 var(--mono);letter-spacing:.08em;color:var(--mute)}
+.tl div::before{content:"";position:absolute;left:0;right:3px;top:0;height:18px;border-radius:3px;background:rgba(243,246,247,.24)}
+.tl div.gp3::before{background:var(--blue)}
+.tl div b{display:block;font:600 16px/1.2 var(--body);color:var(--white);letter-spacing:0;margin-top:4px}
+.tl div.gp3 b{color:var(--blue-ink)}
+.chip > p{font-size:20px;color:var(--soft);line-height:1.38}
+.chip > p b{color:var(--white);font-weight:600}
+.riv-side{display:grid;gap:12px}
+.riv-side > div{padding:22px 28px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center}
+.riv-side b{font:900 80px/.85 var(--display);font-stretch:56%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.riv-side p{font-size:18px;line-height:1.3;color:var(--soft)}
+.riv-side .blue p{color:var(--ink);font-weight:500}
+
+/* ---------- wrong lists ---------- */
+.wrong{display:grid;gap:10px;margin-top:auto}
+.wrong.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wrong.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.w{padding:26px 26px 28px;min-height:380px;display:flex;flex-direction:column}
+.w .n{font:900 96px/.8 var(--display);font-stretch:56%;color:transparent;-webkit-text-stroke:1.5px var(--rec)}
+.w h3{font-size:42px;font-weight:900;font-stretch:58%;margin:auto 0 14px}
+.w p{font-size:18px;line-height:1.38;color:var(--soft)}
+.w p b{color:var(--white);font-weight:600}
+.wrong-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.wrong-head .stat{text-align:right}
+.wrong-head .stat b{display:block;font:900 120px/.8 var(--display);font-stretch:56%;color:var(--rec);font-variant-numeric:tabular-nums}
+.wrong-head .stat p{margin-top:10px;font-size:17px;color:var(--soft);max-width:26ch;margin-left:auto}
+
+/* ---------- 12 · performance ---------- */
+.perf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
+.perf > div{padding:28px 30px 30px;display:flex;flex-direction:column;min-height:380px}
+.perf .big{font-size:150px;margin:auto 0 16px}
+.perf p{font-size:19px;color:var(--soft);line-height:1.35}
+.perf .down{color:var(--rec)}
+.assets{display:flex;align-items:flex-end;gap:16px;height:170px;margin:auto 0 18px}
+.assets div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;height:100%}
+.assets i{display:block;border-radius:6px 6px 2px 2px;background:rgba(243,246,247,.3);height:calc(var(--h) * 1%);transform-origin:bottom}
+.assets div:last-child i{background:var(--rec)}
+.assets span{font:900 40px/1 var(--display);font-stretch:58%}
+.assets small{font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.margin{margin:auto 0 18px;display:grid;gap:18px}
+.mrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.mrow span{font:600 16px/1 var(--body)}
+.mrow .axis{position:relative;height:30px}
+.mrow .axis::before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1.5px;background:var(--line)}
+.mrow .axis i{position:absolute;top:0;height:100%;border-radius:4px;display:flex;align-items:center;font:900 26px/1 var(--display);font-stretch:58%}
+.mrow .neg{right:50%;width:calc(var(--v) * 3%);background:var(--rec);justify-content:flex-start;padding-left:8px;transform-origin:right}
+.mrow .pos{left:50%;width:calc(var(--v) * 3%);background:var(--blue);color:var(--ink);justify-content:flex-end;padding-right:8px;transform-origin:left}
+.gc{margin-top:14px}
+
+/* ---------- 13 · resources ---------- */
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:34px}
+.r{padding:24px 24px 26px;display:flex;flex-direction:column;min-height:330px}
+.r .label{color:var(--blue-ink)}
+.r .big{font-size:110px;margin:auto 0 14px}
+.r h3{font-size:34px;font-weight:900;font-stretch:58%;margin-bottom:8px}
+.r p{font-size:17px;line-height:1.35;color:var(--soft)}
+.r.blue p,.r.blue h3,.r.blue .big{color:var(--ink)}
+.r.blue p{font-weight:500}
+.res-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.res-foot > div{padding:18px 24px;display:flex;align-items:center;gap:16px;font-size:18px;line-height:1.35;color:var(--soft)}
+.res-foot b{color:var(--white);font-weight:600}
+.res-foot svg{color:var(--blue-ink);flex:none}
+
+/* ---------- 14 · VRIO ---------- */
+.vrio{margin-top:auto}
+.v-row{display:grid;grid-template-columns:300px repeat(4,120px) minmax(0,1fr);gap:0 18px;align-items:center;padding:15px 24px;border-top:1px solid var(--line)}
+.v-row.th{border-top:0;padding-bottom:10px}
+.v-row.th span{font:500 12.5px/1.25 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--mute)}
+.v-row h3{font-size:34px;font-weight:900;font-stretch:58%}
+.v-row .res-txt{font-size:17px;line-height:1.3;color:var(--soft)}
+.v-row .res-txt b{display:block;font:600 17px/1.2 var(--body);color:var(--white);margin-bottom:3px}
+.dot{display:inline-flex;align-items:center;gap:9px;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.dot i{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(243,246,247,.35);flex:none}
+.dot.y i{background:var(--blue);border-color:var(--blue)}
+.dot.y{color:var(--white)}
+.dot.p i{background:linear-gradient(90deg,var(--blue) 50%,transparent 50%);border-color:var(--blue)}
+.dot.n i{border-color:var(--rec);background:transparent;position:relative}
+.dot.n{color:var(--rec)}
+.dot.x{opacity:.45}
+.v-row.win{margin-top:8px;border-radius:16px;border-top:0;background:var(--blue);color:var(--ink);padding:20px 24px}
+.v-row.win h3,.v-row.win .res-txt,.v-row.win .res-txt b,.v-row.win .dot{color:var(--ink)}
+.v-row.win .dot i{background:var(--ink);border-color:var(--ink)}
+.v-row.win .res-txt{font-weight:500}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}
+.why p{font-size:16px;line-height:1.35;color:var(--soft);padding-left:14px;border-left:2px solid var(--blue)}
+.why b{display:block;color:var(--white);font:500 12.5px/1.3 var(--mono);letter-spacing:.11em;text-transform:uppercase;margin-bottom:6px}
+
+/* ---------- 15 · rigidity ---------- */
+.rig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;margin-top:auto}
+.rig > div{padding:28px 32px 30px;display:flex;flex-direction:column}
+.rig h3{font-size:44px;font-weight:900;font-stretch:58%;margin:8px 0 18px}
+.rig ul{list-style:none;margin:0;padding:0;display:grid}
+.rig li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.35;color:var(--soft)}
+.rig li b{color:var(--white);font-weight:600}
+.rig li .k{font:500 13px/1 var(--mono);letter-spacing:.1em;color:var(--blue-ink);flex:none;width:28px}
+.rd{margin-top:auto;display:flex;align-items:flex-end;gap:22px;padding-top:22px}
+.rd .big{font-size:130px;color:var(--rec)}
+.rd p{font-size:18px;color:var(--soft);padding-bottom:8px}
+.rd p b{display:block;color:var(--white);font:900 40px/1 var(--display);font-stretch:58%;margin-bottom:6px}
+.fronts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.front{padding:18px 20px;border-radius:14px;background:rgba(243,246,247,.05);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.front h3{font-size:30px;margin:0}
+.front p{font-size:16px;line-height:1.35;color:var(--soft)}
+.front.big-one{grid-column:1/3;background:var(--blue);color:var(--ink);border:0}
+.front.big-one p,.front.big-one h3{color:var(--ink)}
+.front.big-one p{font-weight:500}
+.front .label{color:var(--blue-ink)}
+.front.big-one .label{color:#073449}
+
+/* ---------- 17 · SWOT ---------- */
+.swot{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr 1fr;gap:10px;margin-top:30px;flex:1;min-height:0}
+.swot .ax{font:500 13px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center}
+.swot .ax.col{justify-content:flex-start;padding-left:4px}
+.swot .ax.row{writing-mode:vertical-rl;transform:rotate(180deg);justify-content:center}
+.qd{padding:22px 26px;display:flex;flex-direction:column;min-height:0}
+.qd h3{font-size:44px;font-weight:900;font-stretch:58%;margin-bottom:14px}
+.qd ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.qd li{font-size:17px;line-height:1.25;padding:9px 13px;border-radius:30px;background:rgba(243,246,247,.07);color:var(--soft)}
+.qs h3,.qo h3{color:var(--blue-ink)}
+.qw h3,.qt h3{color:#FF7A72}
+.qo li.key{background:var(--blue);color:var(--ink);font-weight:600}
+
+/* ---------- 18 · the question ---------- */
+.final .content{justify-content:flex-start}
+.final .stmt{font:600 30px/1.25 var(--body);letter-spacing:-.02em;max-width:44ch;color:var(--soft);margin-top:26px}
+.final .stmt b{color:var(--white)}
+.final h2{font-size:124px}
+.final h2 em{font-style:normal;color:var(--blue-ink)}
+.cond{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
+.cond .pill{font:500 14px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:16px 22px;border-radius:40px;border:1px solid var(--line);background:rgba(243,246,247,.05)}
+.cond .label{margin-right:8px}
+.next{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 28px}
+.next h3{font-size:44px;font-weight:900;font-stretch:58%}
+.next .label{color:#073449}
+.next .go{font:900 90px/.8 var(--display);font-stretch:56%}
+
+/* ---------- 19 · sources ---------- */
+.sources .content{padding-bottom:70px}
+.src-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px;align-items:start}
+.src-cols > div{padding:22px 24px}
+.src-cols h3{font-size:30px;margin-bottom:12px;color:var(--blue-ink)}
+.src-cols ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.src-cols li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35;color:var(--soft);counter-increment:s}
+.src-cols li:first-child{border-top:0}
+.src-cols li::before{content:counter(s,decimal-leading-zero);font:500 12px/1.6 var(--mono);color:var(--blue-ink)}
+
+/* ---------- phones and portrait screens: no scaling, each slide scrolls ---------- */
+@media (max-width:760px),(max-aspect-ratio:3/4){
+  .stage{left:0;top:0;width:100%;height:100%;margin:0;transform:none;overflow-y:auto;overscroll-behavior:contain}
+  .content{position:relative;inset:auto;min-height:100%;padding:84px 16px 112px}
+  h2,.divider h2,.final h2{font-size:clamp(44px,12vw,72px)}
+  .lede{font-size:19px}
+  .vf,.src{display:none}
+  .head,.wrong-head,.hero-body,.divider .num-wrap{flex-direction:column;align-items:flex-start;gap:14px}
+  .head .lede,.wrong-head .stat{text-align:left}
+  .wrong-head .stat p{margin-left:0}
+  .hero-body{flex-direction:column-reverse}
+  .hero-copy{width:auto}
+  .hero .cap{position:static;align-self:flex-start;margin-top:20px}
+  .hero .sub{font-size:36px}
+  .divider .num{font-size:160px}
+  .share,.contrast,.deal,.riv,.rig,.brand-foot,.res-foot,.fronts,.why{grid-template-columns:1fr;gap:12px}
+  .collapse .big{font-size:110px}.collapse .arrow{font-size:60px;padding-bottom:10px}
+  .bar{grid-template-columns:90px minmax(0,1fr) 54px}
+  .kpi{grid-template-columns:1fr;gap:6px}
+  .price-row{grid-template-columns:1fr;gap:12px}
+  .price-card .big{font-size:110px}
+  .terms{grid-template-columns:1fr 1fr;gap:12px}
+  .terms div + div{border-left:0;padding-left:0}
+  .q3 .row{grid-template-columns:1fr;gap:4px}
+  .macro,.rgrid,.perf,.wrong.c3,.wrong.c4,.src-cols{grid-template-columns:1fr}
+  .mc,.w,.r,.perf > div{min-height:0}
+  .mc .big,.r .big,.perf .big{font-size:84px;margin-top:20px}
+  .w h3{margin-top:20px}
+  .f-row{grid-template-columns:1fr;gap:8px}
+  .f-row.th{display:none}
+  .riv-side > div{grid-template-columns:1fr;gap:6px}
+  .tl div b{font-size:12px}
+  .v-row{grid-template-columns:1fr 1fr;gap:8px 14px;padding:14px 16px}
+  .v-row.th{display:none}
+  .v-row h3,.v-row .res-txt{grid-column:1/3}
+  .swot{grid-template-columns:1fr;grid-template-rows:none}
+  .swot .ax{display:none}
+  .front.big-one{grid-column:auto}
+  .final .stmt{font-size:24px}
+  .next{flex-direction:column;align-items:flex-start}
+  .content > *{margin-top:24px}
+}
+.content p.label,.content span.label{font:500 13px/1.3 var(--mono);letter-spacing:.13em}
+html:not(.js) body{overflow:auto}
+html:not(.js) .deck{position:static}
+html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-frame"><i></i><i></i><i></i><i></i></div>
+  <div class="loader-count" id="loaderCount">000</div>
+  <div class="loader-meta"><i></i>REC · GoPro · How the inventor lost its market</div>
+</div>
+
+<header class="hud hud-top">
+  <button class="brand" type="button" data-go="0" aria-label="Back to the opening slide">GoPro</button>
+  <nav class="prog" id="prog" aria-label="Slides"></nav>
+  <span class="count"><span id="secNum">01</span> / <span id="secTot">19</span></span>
+</header>
+<div class="hud hud-bot">
+  <span class="rec" aria-hidden="true"><i></i>REC <span id="tc">00:00:00:00</span></span>
+  <span class="where" id="where" aria-live="polite">GoPro · How the inventor lost its market</span>
+  <span class="spec"><button type="button" class="navb" id="prevBtn" aria-label="Previous slide">←</button><button type="button" class="navb" id="nextBtn" aria-label="Next slide">→</button><span class="res" aria-hidden="true">4K60</span><span class="batt" aria-hidden="true"><i class="low"></i></span></span>
+</div>
+
+<div class="deck" id="deck">
+
+<!-- 1 · title -->
+<section class="slide hero on" data-where="GoPro · How the inventor lost its market" aria-label="Opening">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>External and internal analysis</p>
+    <div class="hero-body">
+      <h1 class="fit" data-beside=".hero-copy" aria-label="GoPro"><span class="ch" aria-hidden="true">G</span><span class="ch" aria-hidden="true">o</span><span class="ch" aria-hidden="true">P</span><span class="ch" aria-hidden="true">r</span><span class="ch" aria-hidden="true">o</span></h1>
+      <div class="hero-copy">
+        <p class="sub" data-in>How the inventor <em>lost its market</em></p>
+        <p class="meta" data-in>Data, AI and Organizations · LUISS</p>
+        <ul class="authors" aria-label="Group members" data-in>
+          <li>Riccardo Sirtori</li>
+          <li>Kemal Yuruk</li>
+          <li>Duru Subasi</li>
+          <li>Leonardo Sgreccia</li>
+          <li>Claudio Bizzarri</li>
+        </ul>
+      </div>
+    </div>
+    <p class="cap" data-in><i></i>Part 1 · The analysis</p>
+  </div></div>
+</section>
+
+<!-- 2 · share collapse -->
+<section class="slide" data-where="01 · Introduction · Market share" aria-label="A growing market, a shrinking leader">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>01 · Introduction</p>
+    <h2 data-split>A growing market,<br>a shrinking leader</h2>
+    <div class="share">
+      <div data-in>
+        <div class="collapse"><span class="big from">84%</span><span class="arrow">→</span><span class="big to" data-count="18" data-suf="%">18%</span></div>
+        <p class="label">GoPro share of global action camera revenue · 2022 → 2025</p>
+      </div>
+      <div class="glass bars" data-in>
+        <p class="label">Global revenue share · first nine months of 2025</p>
+        <div class="bar"><span>DJI</span><div class="track"><i style="--v:66"></i></div><b>66%</b></div>
+        <div class="bar me"><span>GoPro</span><div class="track"><i style="--v:18"></i></div><b>18%</b></div>
+        <div class="bar"><span>Insta360</span><div class="track"><i style="--v:13"></i></div><b>13%</b></div>
+        <div class="japan"><p class="label">Japan, units · BCN Retail</p><b>75.5% <span class="arrow">→</span> <span class="down">9.6%</span></b></div>
+        <p class="label" style="text-align:right">May 2023 → Nov 2025</p>
+      </div>
+    </div>
+    <p class="src">Sources: 36Kr (Jiuqian Consulting) · PetaPixel (BCN Retail)</p>
+  </div></div>
+</section>
+
+<!-- 3 · market grew, GoPro shrank -->
+<section class="slide" data-where="01 · Introduction · Market vs GoPro" aria-label="The market grew, GoPro shrank">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="head">
+      <div><p class="eyebrow" data-in>01 · Introduction</p><h2 data-split>The market grew.<br>GoPro shrank.</h2></div>
+      <p class="lede" data-in>The decline did not happen in a shrinking market.</p>
+    </div>
+    <div class="contrast">
+      <div class="blue" data-in>
+        <p class="label">The market</p>
+        <h3>Still growing</h3>
+        <div class="kpis">
+          <div class="kpi"><b data-count="7.34" data-dec="2" data-pre="$" data-suf="B">$7.34B</b><p>global action camera market, 2025</p></div>
+          <div class="kpi"><b>+11.6%</b><p>a year, projected to 2034</p></div>
+          <div class="kpi"><b>24→48%</b><p>action cameras’ share of all video camera sales in Japan, Nov 2022 → late 2025</p></div>
+        </div>
+      </div>
+      <div class="glass" data-in>
+        <p class="label">GoPro</p>
+        <h3>Shrinking</h3>
+        <div class="kpis">
+          <div class="kpi"><b class="down">−19%</b><p>revenue in 2025, to $652 million</p></div>
+          <div class="kpi"><b class="down" data-count="93.5" data-dec="1" data-pre="−$" data-suf="M">−$93.5M</b><p>net loss, 2025</p></div>
+          <div class="kpi"><b class="down">−31%</b><p>revenue again, Q2 2026 year on year</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="src">Sources: Fortune Business Insights · Videomaker · GoPro Q4/FY 2025 and Q2 2026 results</p>
+  </div></div>
+</section>
+
+<!-- 4 · name vs brand -->
+<section class="slide" data-where="01 · Introduction · The brand" aria-label="A famous name is not a valuable brand">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>01 · Introduction</p>
+    <h2 data-split>A famous name is not<br>a valuable brand</h2>
+    <div class="price-row">
+      <div class="glass price-card" data-in><p class="label">GoPro HERO13 Black · launch price</p><div class="big">$399.99</div><p>The name everyone knows</p></div>
+      <span class="vs-mark" data-in>vs</span>
+      <div class="blue price-card" data-in><p class="label">DJI Osmo Action 5 Pro · launch price</p><div class="big">$349</div><p>Cheaper, and buyers chose it</p></div>
+    </div>
+    <div class="brand-foot">
+      <p data-in><b>A brand is valuable when it lets the firm charge more,</b> as Ferrari’s does. GoPro’s no longer does.</p>
+      <p data-in>The name still helps on shelves and with partners like AGV, but it no longer protects GoPro, <b>so we leave it out of the VRIO.</b></p>
+    </div>
+    <p class="src">Source: Tom’s Guide</p>
+  </div></div>
+</section>
+
+<!-- 5 · the deal -->
+<section class="slide" data-where="01 · Introduction · Survival" aria-label="Survival now depends on a deal">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>01 · Introduction</p>
+    <h2 data-split>Survival now depends<br>on a deal</h2>
+    <div class="deal">
+      <div class="blue" data-in>
+        <p class="label">The merger · agreed September 2026</p>
+        <h3>Starman Optical</h3>
+        <p class="what">A US maker of optical transceivers for AI data centers. GoPro says it will keep making HERO and MAX cameras.</p>
+        <div class="terms">
+          <div><b>$1.14</b><span>a share to GoPro shareholders</span></div>
+          <div><b>$285M</b><span>in cash</span></div>
+          <div><b>~10%</b><span>of the combined company kept</span></div>
+          <div><b>$92M</b><span>of debt repaid at closing</span></div>
+        </div>
+        <p class="deadline"><i></i>Amended in November · needs the shareholders’ vote · financing expires 31 Dec 2026</p>
+      </div>
+      <div class="glass warn q3" data-in>
+        <p class="label">Without the deal · Q3 2026</p>
+        <div style="margin-top:18px">
+          <div class="row"><b class="down">−41%</b><p>revenue, to $96.2 million</p></div>
+          <div class="row"><b class="down">−$85.8M</b><p>net loss in one quarter</p></div>
+          <div class="row"><b>$33.5M</b><p>cash left</p></div>
+        </div>
+        <p class="alarm"><i></i>If the merger fails, GoPro may have to cease operations or seek bankruptcy protection.</p>
+      </div>
+    </div>
+    <p class="src">Sources: Newsshooter · GoPro Q3 2026 10-Q</p>
+  </div></div>
+</section>
+
+<!-- 6 · divider external -->
+<section class="slide divider" data-where="02 · External analysis" aria-label="External analysis">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="num-wrap">
+      <p class="num" data-in>02</p>
+      <div>
+        <p class="eyebrow" data-in>External analysis</p>
+        <h2 data-split>An industry that turned against its inventor</h2>
+      </div>
+    </div>
+    <p class="lede" data-in>All five forces now press on GoPro: rivals take its volume and suppliers take its margin.</p>
+  </div></div>
+</section>
+
+<!-- 7 · macro -->
+<section class="slide" data-where="02 · External · The macro factors" aria-label="The macro factors that moved the industry">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="head">
+      <div><p class="eyebrow" data-in>2.1 · Macro environment</p><h2 data-split>Four factors moved the industry</h2></div>
+    </div>
+    <div class="macro">
+      <div class="mc glass" data-in>
+        <p class="label">Political</p><h3>Tariffs and the US block on DJI</h3>
+        <div class="big">$20M</div>
+        <p>US tariff costs absorbed by GoPro in 2025; price increases hit camera sales.</p>
+        <p>Since Dec 2025 DJI is on the FCC Covered List: new products can’t be sold in the US, a loss DJI puts at over $1.5B.</p>
+      </div>
+      <div class="mc blue" data-in>
+        <p class="label">Economic · technological</p><h3>The AI memory squeeze</h3>
+        <div class="big">×2.3</div>
+        <p>NAND flash prices in Q1 2026 vs the previous quarter; DRAM +82.7%.</p>
+        <p>Every camera needs memory, and the smallest producer has the least buying power.</p>
+      </div>
+      <div class="mc glass" data-in>
+        <p class="label">Technological</p><h3>Speed and scale</h3>
+        <div class="big">3 in 1</div>
+        <p>DJI shares technology and factories across drones, gimbals and cameras, so it ships faster and prices lower.</p>
+        <p>Phones now cap prices rather than shrink the market: growth is mounted, rugged and 360°.</p>
+      </div>
+      <div class="mc glass" data-in>
+        <p class="label">Legal</p><h3>Patents</h3>
+        <div class="big">Feb ’26</div>
+        <p>The US ITC upheld GoPro’s HERO design patent, but found Insta360’s redesigned cameras outside it.</p>
+        <p>The exclusion order covers only older designs.</p>
+      </div>
+    </div>
+    <p class="label left-out" data-in>Sociocultural and environmental factors matter less in this case and are left out.</p>
+    <p class="src">Sources: GoPro 2025 results, Q1 2026 10-Q · DroneLife · Asia News Network (TrendForce) · PhotoWorkout · CineD</p>
+  </div></div>
+</section>
+
+<!-- 8 · five forces -->
+<section class="slide" data-where="02 · External · Porter’s Five Forces" aria-label="Porter's Five Forces">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="head">
+      <div><p class="eyebrow" data-in>2.2 · Porter’s Five Forces</p><h2 data-split>All five press on GoPro</h2></div>
+    </div>
+    <div class="forces">
+      <div class="f-row th" data-in><span class="label">Force</span><span class="label">Pressure</span><span class="label">Evidence</span><span class="label">Macro driver</span></div>
+      <div class="f-row top" data-in><h3>Rivalry</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><span>Very high</span></div><p>DJI 66% and Insta360 13% vs GoPro 18%; Insta360’s 2025 revenue, ~$1.44B (+77%), is more than twice GoPro’s</p><span class="drv">Technological</span></div>
+      <div class="f-row top" data-in><h3>Suppliers</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><span>Very high</span></div><p>Memory 2.3× dearer in one quarter; a $24.5M charge on component commitments and a 4.3% gross margin in Q1 2026</p><span class="drv">Economic, technological</span></div>
+      <div class="f-row" data-in><h3>Buyers</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span>High</span></div><p>The ten largest customers, mostly retailers, were 49% of 2025 revenue; retail revenue fell 48% in Q2 2026</p><span class="drv">Political (tariffs)</span></div>
+      <div class="f-row" data-in><h3>New entrants</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span>High</span></div><p>DJI and Insta360 took the lead within three years; at CES 2026 even Dreame, a robot-vacuum brand, launched action cameras</p><span class="drv">Technological</span></div>
+      <div class="f-row" data-in><h3>Substitutes</h3><div class="meter"><span class="seg"><i class="f"></i><i class="f"></i><i></i><i></i></span><span>Medium</span></div><p>Smartphones took casual filming years ago; now they cap the price action cameras can charge, not the size of the market</p><span class="drv">Technological</span></div>
+    </div>
+    <p class="src">Sources: 36Kr · GoPro Q1 2026 results, 10-K 2025 · TechRadar</p>
+  </div></div>
+</section>
+
+<!-- 9 · rivalry -->
+<section class="slide" data-where="02 · External · Rivalry" aria-label="The rivals won on product">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="head">
+      <div><p class="eyebrow" data-in>2.2 · The force that matters most</p><h2 data-split>The rivals won on product</h2></div>
+      <p class="lede" data-in>They fixed the old complaints first, at lower or equal prices.</p>
+    </div>
+    <div class="riv">
+      <div class="glass chip" data-in>
+        <p class="label">GoPro’s processor</p>
+        <h3>Five years on one chip</h3>
+        <div class="tl">
+          <div>2021<b>HERO10 · GP2</b></div><div>2022<b>GP2</b></div><div>2023<b>GP2</b></div><div>2024<b>GP2</b></div><div>2025<b>GP2</b></div><div class="gp3">2026<b>GP3</b></div>
+        </div>
+        <p>GoPro itself said the GP2’s low-light limits hampered it in a <b>premium segment of 2 to 2.5 million cameras a year.</b> Rivals fixed overheating and low light first.</p>
+      </div>
+      <div class="riv-side">
+        <div class="blue" data-in><b>$349</b><p>DJI’s flagship at launch, against $399.99 for HERO13 Black and Insta360 Ace Pro 2</p></div>
+        <div class="glass" data-in><b>75%</b><p>Insta360’s share of the world 360° camera market, Q3 2025</p></div>
+        <div class="glass" data-in><b>&gt;2×</b><p>Insta360’s 2025 revenue (~$1.44B, +77%) against GoPro’s</p></div>
+      </div>
+    </div>
+    <p class="src">Sources: CineD · ChannelNews · Tom’s Guide · 36Kr</p>
+  </div></div>
+</section>
+
+<!-- 10 · wrong outside -->
+<section class="slide" data-where="02 · External · What GoPro got wrong" aria-label="What GoPro got wrong outside">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="wrong-head">
+      <div><p class="eyebrow" data-in>2.3 · What GoPro got wrong outside</p><h2 data-split>Three mistakes outside</h2></div>
+      <div class="stat" data-in><b>−51.7%</b><p>cameras shipped in Q2 2026 vs a year earlier, even with DJI blocked in the US</p></div>
+    </div>
+    <div class="wrong c3">
+      <div class="w glass" data-in><span class="n">1</span><h3>Lawyers, not products</h3><p>It defended with lawyers and governments. The patent case left <b>Insta360’s current lineup on sale</b>; the DJI block did not help either.</p></div>
+      <div class="w glass" data-in><span class="n">2</span><h3>Dependent on retailers</h3><p>With <b>half its revenue in ten customers</b>, a cut in their orders hits GoPro at once.</p></div>
+      <div class="w glass" data-in><span class="n">3</span><h3>New categories left to rivals</h3><p>Insta360 built <b>360° and mini cameras</b> into its main business while GoPro stayed with the classic box.</p></div>
+    </div>
+    <p class="src">Source: GoPro Q2 2026 10-Q</p>
+  </div></div>
+</section>
+
+<!-- 11 · divider internal -->
+<section class="slide divider" data-where="03 · Internal analysis" aria-label="Internal analysis">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="num-wrap">
+      <p class="num" data-in>03</p>
+      <div>
+        <p class="eyebrow" data-in>Internal analysis</p>
+        <h2 data-split>One resource left that rivals cannot copy</h2>
+      </div>
+    </div>
+    <p class="lede" data-in>Of five key resources, only one passes the VRIO test: the archive of user video, licensed to AI companies.</p>
+  </div></div>
+</section>
+
+<!-- 12 · performance -->
+<section class="slide" data-where="03 · Internal · Performance" aria-label="Performance: a measured disadvantage">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="head">
+      <div><p class="eyebrow" data-in>3.1 · Performance</p><h2 data-split>A measured disadvantage</h2></div>
+      <p class="lede" data-in><span class="badge red">Mid-2026</span>Substantial doubt about its ability to continue as a going concern.</p>
+    </div>
+    <div class="perf">
+      <div class="glass warn" data-in>
+        <p class="label">Return on assets · 2025</p>
+        <div class="big down" data-count="22" data-pre="−" data-suf="%">−22%</div>
+        <p>A $93.5M loss on $428M of total assets.</p>
+      </div>
+      <div class="glass" data-in>
+        <p class="label">Total assets</p>
+        <div class="assets">
+          <div><span>$1.08B</span><i style="--h:100"></i><small>2022</small></div>
+          <div><span class="down">$428M</span><i style="--h:40"></i><small>2025</small></div>
+        </div>
+        <p>About 60% gone in three years.</p>
+      </div>
+      <div class="glass" data-in>
+        <p class="label">Net margin · 2025</p>
+        <div class="margin">
+          <div class="mrow"><span>GoPro</span><div class="axis"><i class="neg" style="--v:14">−14%</i></div></div>
+          <div class="mrow"><span>Insta360</span><div class="axis"><i class="pos" style="--v:10">+10%</i></div></div>
+        </div>
+        <p>Insta360 earned 964M yuan on 9.86B yuan of revenue.</p>
+      </div>
+    </div>
+    <p class="src">Sources: GoPro 2025 and Q2 2026 results · TipRanks · Jiemian</p>
+  </div></div>
+</section>
+
+<!-- 13 · resources -->
+<section class="slide" data-where="03 · Internal · Resources and capabilities" aria-label="Resources and capabilities">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="head">
+      <div><p class="eyebrow" data-in>3.2 · Resources and capabilities</p><h2 data-split>Value sits in intangibles</h2></div>
+      <p class="lede" data-in>Few tangible resources: manufacturing is outsourced, cloud hosting is rented.</p>
+    </div>
+    <div class="rgrid">
+      <div class="r glass" data-in><p class="label">Patents</p><div class="big">2,500+</div><h3>In 24 years</h3><p>Accumulated since the first HERO.</p></div>
+      <div class="r glass" data-in><p class="label">Technology</p><div class="big">5 nm</div><h3>GP3 processor</h3><p>Launched in 2026, with a dedicated AI unit.</p></div>
+      <div class="r glass" data-in><p class="label">Subscribers</p><div class="big" data-count="2.36" data-dec="2" data-suf="M">2.36M</div><h3>Down 7%</h3><p>End of 2025, with a 69% attach rate in Q2 2026.</p></div>
+      <div class="r blue" data-in><p class="label">Data</p><div class="big">13M+</div><h3>Hours of video</h3><p>User footage in the GoPro cloud.</p></div>
+    </div>
+    <div class="res-foot">
+      <div class="glass" data-in><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg><p><b>Historic core competency:</b> the rugged, stabilized camera that mounts anywhere, with its ecosystem of mounts.</p></div>
+      <div class="glass warn" data-in><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF3B30" stroke-width="1.8" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><p><b>Rivals have now matched it.</b></p></div>
+    </div>
+    <p class="src">Sources: GoPro merger communication, 2025 results · CineD · GoPro</p>
+  </div></div>
+</section>
+
+<!-- 14 · VRIO -->
+<section class="slide" data-where="03 · Internal · VRIO" aria-label="VRIO">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="head">
+      <div><p class="eyebrow" data-in>3.3 · VRIO</p><h2 data-split>Only one passes all four</h2></div>
+    </div>
+    <div class="vrio">
+      <div class="v-row th" data-in><span>Resource</span><span>Valuable</span><span>Rare</span><span>Costly to imitate</span><span>Organized</span><span>Result</span></div>
+      <div class="v-row" data-in><h3>Patents</h3><span class="dot y"><i></i>Yes</span><span class="dot y"><i></i>Yes</span><span class="dot n"><i></i>No</span><span class="dot x"><i></i>—</span><p class="res-txt"><b>Temporary advantage</b>Rivals designed around them</p></div>
+      <div class="v-row" data-in><h3>GP3 processor</h3><span class="dot y"><i></i>Yes</span><span class="dot n"><i></i>No</span><span class="dot x"><i></i>—</span><span class="dot x"><i></i>—</span><p class="res-txt"><b>Parity</b>Catches up with rivals, does not lead</p></div>
+      <div class="v-row" data-in><h3>Stabilization</h3><span class="dot y"><i></i>Yes</span><span class="dot p"><i></i>Partly</span><span class="dot n"><i></i>No</span><span class="dot x"><i></i>—</span><p class="res-txt"><b>Temporary advantage</b>Rivals are close</p></div>
+      <div class="v-row" data-in><h3>Subscribers</h3><span class="dot y"><i></i>Yes</span><span class="dot p"><i></i>Partly</span><span class="dot p"><i></i>Partly</span><span class="dot y"><i></i>Yes</span><p class="res-txt"><b>Temporary advantage</b>The base shrinks with camera sales</p></div>
+      <div class="v-row win" data-in><h3>Video archive + AI licensing</h3><span class="dot y"><i></i>Yes</span><span class="dot y"><i></i>Yes</span><span class="dot y"><i></i>Yes</span><span class="dot y"><i></i>Yes</span><p class="res-txt"><b>Candidate for sustainable advantage</b>$2M in Q2 2026, revenue split 50/50</p></div>
+    </div>
+    <div class="why">
+      <p data-in><b>Valuable</b>AI companies pay for real-world video.</p>
+      <p data-in><b>Rare</b>No comparable opt-in program at DJI or Insta360.</p>
+      <p data-in><b>Costly to imitate</b>Years of uploads, and it needs users’ consent.</p>
+      <p data-in><b>Organized</b>Subscribers opt in, GoPro licenses and splits revenue.</p>
+    </div>
+    <p class="src">Source: GoPro Q2 2026 results</p>
+  </div></div>
+</section>
+
+<!-- 15 · rigidity -->
+<section class="slide" data-where="03 · Internal · Core rigidity and dynamic capabilities" aria-label="Core rigidity and dynamic capabilities">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="head">
+      <div><p class="eyebrow" data-in>3.4 · Core rigidity and dynamic capabilities</p><h2 data-split>Strengths became constraints</h2></div>
+    </div>
+    <div class="rig">
+      <div class="glass warn" data-in>
+        <p class="label">Core rigidity</p>
+        <h3>Hardware leadership let it…</h3>
+        <ul>
+          <li><span class="k">01</span><span><b>stay on one processor</b> for five years</span></li>
+          <li><span class="k">02</span><span><b>keep a slow launch cycle</b></span></li>
+          <li><span class="k">03</span><span><b>rely on retailers</b></span></li>
+        </ul>
+        <div class="rd"><div class="big" data-count="32" data-pre="−" data-suf="%">−32%</div><p><b>R&amp;D in 2025</b>to $126.8M, while rivals accelerated</p></div>
+      </div>
+      <div class="glass" data-in>
+        <p class="label">Dynamic capabilities</p>
+        <h3>Reconfiguring on four fronts</h3>
+        <div class="fronts">
+          <div class="front"><p class="label">Upmarket</p><h3>GP3 + MISSION 1</h3><p>New processor and cinema cameras.</p></div>
+          <div class="front"><p class="label">Data</p><h3>AI licensing</h3><p>Subscribers’ video, licensed to AI firms.</p></div>
+          <div class="front"><p class="label">New product</p><h3>Smart helmet</h3><p>A motorcycle helmet developed with AGV.</p></div>
+          <div class="front"><p class="label">Exit</p><h3>The merger</h3><p>Starman Optical: AI data centers, government, defense.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="src">Sources: GoPro 2025 and Q2 2026 results · Photonics.com</p>
+  </div></div>
+</section>
+
+<!-- 16 · wrong inside -->
+<section class="slide" data-where="03 · Internal · What GoPro got wrong" aria-label="What GoPro got wrong inside">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="wrong-head">
+      <div><p class="eyebrow" data-in>3.5 · What GoPro got wrong inside</p><h2 data-split>Four mistakes inside</h2></div>
+    </div>
+    <div class="wrong c4">
+      <div class="w glass" data-in><span class="n">1</span><h3>Resources rivals could copy</h3><p>Hardware and patents protected the lead <b>only until rivals designed around them.</b></p></div>
+      <div class="w glass" data-in><span class="n">2</span><h3>A platform left to age</h3><p><b>Five years on one processor</b> turned a strength into a core rigidity.</p></div>
+      <div class="w glass" data-in><span class="n">3</span><h3>Innovation cut when needed most</h3><p>Lower R&amp;D saved cash but <b>widened the gap</b> with faster rivals.</p></div>
+      <div class="w glass" data-in><span class="n">4</span><h3>The rare resource, found late</h3><p>The video archive existed for years before GoPro <b>organized it as a business in 2025.</b></p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 17 · SWOT -->
+<section class="slide" data-where="04 · Synthesis · SWOT" aria-label="SWOT">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <div class="head">
+      <div><p class="eyebrow" data-in>04 · Synthesis</p><h2 data-split>Outside meets inside</h2></div>
+      <p class="lede" data-in>Faster rivals beat it on product while its costs rose and its platform aged.</p>
+    </div>
+    <div class="swot">
+      <span></span><span class="ax col" data-in>Helpful</span><span class="ax col" data-in>Harmful</span>
+      <span class="ax row" data-in>Inside</span>
+      <div class="qd qs glass" data-in><h3>Strengths</h3><ul><li>A brand that names the category</li><li>2,500+ patents</li><li>2.36M subscribers · 69% attach</li><li>13M+ hours of user video</li><li>The new GP3 processor</li></ul></div>
+      <div class="qd qw glass" data-in><h3>Weaknesses</h3><ul><li>Five years on one processor</li><li>A slow launch cycle</li><li>Dependence on a few retailers</li><li>Losses and a going-concern warning</li></ul></div>
+      <span class="ax row" data-in>Outside</span>
+      <div class="qd qo glass" data-in><h3>Opportunities</h3><ul><li class="key">AI companies paying for real-world video</li><li>The US block on DJI</li><li>Pro, government and defense customers</li><li>A category growing ~12% a year</li></ul></div>
+      <div class="qd qt glass" data-in><h3>Threats</h3><ul><li>DJI’s and Insta360’s speed and scale</li><li>Memory prices driven by AI data centers</li><li>Tariffs</li><li>Smartphones capping prices</li></ul></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 18 · the question that remains -->
+<section class="slide final" data-where="04 · Synthesis · The question that remains" aria-label="The question that remains">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>04 · The question that remains</p>
+    <h2 data-split>Which strategy<br><em>still works?</em></h2>
+    <p class="stmt" data-in>What GoPro still holds that rivals cannot copy is <b>its archive of user video.</b> The analysis explains the past; the future depends on how DJI and Insta360 respond, and on conditions nobody controls.</p>
+    <div class="cond" data-in>
+      <span class="label">Conditions</span>
+      <span class="pill">The DJI block</span><span class="pill">Memory prices</span><span class="pill">The value of AI training data</span>
+    </div>
+    <div class="blue next" data-in>
+      <div><p class="label">Next · Part 2</p><h3>Our simulation tests GoPro’s strategic options</h3></div>
+      <span class="go" aria-hidden="true">→</span>
+    </div>
+  </div></div>
+</section>
+
+<!-- 19 · sources -->
+<section class="slide sources" data-where="GoPro · Sources" aria-label="Sources">
+  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
+    <p class="eyebrow" data-in>Where the numbers come from</p>
+    <h2 data-split>Sources</h2>
+    <div class="src-cols">
+      <div class="glass" data-in><h3>GoPro filings</h3><ol>
+        <li>Q4 and full-year 2025 results (March 2026)</li>
+        <li>Annual report, Form 10-K 2025</li>
+        <li>Q1 2026 results and Form 10-Q</li>
+        <li>Q2 2026 results and Form 10-Q</li>
+        <li>Q3 2026 Form 10-Q (November 2026)</li>
+        <li>AI training program: 300,000 hours contributed (Dec 2025)</li>
+        <li>Starman Optical merger agreement (Sept 2026) and patent communication</li>
+      </ol></div>
+      <div class="glass" data-in><h3>Market and competitors</h3><ol>
+        <li>36Kr: DJI and Insta360 bringing the end of the GoPro era</li>
+        <li>36Kr: Insta360 won the legal battle</li>
+        <li>Jiemian: Insta360 net profit 2025</li>
+        <li>PetaPixel: China now owns the action cam market</li>
+        <li>Videomaker: GoPro falls behind as the market grows</li>
+        <li>Fortune Business Insights: action camera market</li>
+        <li>PhotoWorkout · ChannelNews · Tom’s Guide</li>
+        <li>CineD · TechRadar · TipRanks · Newsshooter</li>
+      </ol></div>
+      <div class="glass" data-in><h3>Macro environment</h3><ol>
+        <li>DroneLife: new DJI products not sold in the US</li>
+        <li>Asia News Network: memory chip shortage (TrendForce data)</li>
+        <li>Photonics.com: GoPro to merge with Starman Optical</li>
+      </ol></div>
+    </div>
+  </div></div>
+</section>
+
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script>
+(() => {
+  const G = window.gsap, Split = window.SplitText;
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phoneMQ = matchMedia('(max-width: 760px), (max-aspect-ratio: 3/4)');
+  const motion = !!G && !reduce && !/[?&]still\b/.test(location.search); // ?still = no motion, for screenshots/PDF
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const pad = n => String(n).padStart(2, '0');
+  const phone = () => phoneMQ.matches;
+  if (G && Split) G.registerPlugin(Split);
+
+  const slides = $$('.slide');
+  const N = slides.length;
+  let cur = 0, tl = null;
+
+  /* ---------- stage scaling ---------- */
+  const fitStage = () => root.style.setProperty('--s', phone() ? 1 : Math.min(innerWidth / 1600, innerHeight / 900));
+  const fits = $$('.fit');
+  const fitWords = () => fits.forEach(el => {
+    el.style.fontSize = '';
+    const par = el.parentElement, side = el.dataset.beside && $(el.dataset.beside, par);
+    let w = par.clientWidth;
+    if (side && getComputedStyle(par).flexDirection === 'row') w -= side.offsetWidth + parseFloat(getComputedStyle(par).columnGap || 0);
+    const now = el.offsetWidth; if (!now) return;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    const cap = phone() ? innerHeight * 0.3 : 900 * 0.46;
+    el.style.fontSize = Math.min(fs * w / now * 0.995, cap) + 'px';
+  });
+  fitStage();
+  addEventListener('resize', () => { fitStage(); fitWords(); });
+
+  /* ---------- REC timecode: starts with the first manual advance ---------- */
+  const tc = $('#tc'); let t0 = null, lastF = -1;
+  (function tick() {
+    const ms = t0 === null ? 0 : performance.now() - t0, f = Math.floor(ms / 1000 * 30);
+    if (f !== lastF) { lastF = f; const s = Math.floor(ms / 1000);
+      tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 30)}`; }
+    requestAnimationFrame(tick);
+  })();
+
+  /* ---------- HUD ---------- */
+  const where = $('#where'), num = $('#secNum'), prevBtn = $('#prevBtn'), nextBtn = $('#nextBtn'), prog = $('#prog');
+  $('#secTot').textContent = pad(N);
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.go = i;
+    b.title = b.ariaLabel = `${pad(i + 1)} ${s.getAttribute('aria-label')}`;
+    if (s.classList.contains('divider') || i === N - 2) b.className = 'sec';
+    prog.append(b);
+  });
+  const dots = $$('button', prog);
+  const hud = i => {
+    where.textContent = slides[i].dataset.where;
+    num.textContent = pad(i + 1);
+    prevBtn.disabled = i === 0; nextBtn.disabled = i === N - 1;
+    dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('done', j < i); });
+  };
+
+  /* ---------- reveals ---------- */
+  const splits = new Map();
+  const linesOf = h => {
+    if (!splits.has(h)) splits.set(h, Split ? new Split(h, { type: 'lines', mask: 'lines', linesClass: 'ln', maskClass: 'ln-mask' }) : null);
+    return splits.get(h);
+  };
+  const fmt = (el, v) => {
+    const d = +(el.dataset.dec || 0);
+    return (el.dataset.pre || '') + v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) + (el.dataset.suf || '');
+  };
+  const reveal = s => {
+    if (!motion) return null;
+    const t = G.timeline();
+    $$('[data-split]', s).forEach(h => { const sp = linesOf(h); if (sp) t.from(sp.lines, { yPercent: 110, duration: .8, stagger: .08, ease: 'power4.out' }, 0); });
+    const ins = $$('[data-in]', s);
+    if (ins.length) t.from(ins, { y: 26, autoAlpha: 0, duration: .7, stagger: .06, ease: 'power3.out' }, .15);
+    const chs = $$('.ch', s);
+    if (chs.length) t.from(chs, { yPercent: 105, duration: 1, stagger: .06, ease: 'power4.out' }, 0);
+    t.from($$('.bar .track i, .mrow .pos', s), { scaleX: 0, duration: 1.1, stagger: .1, ease: 'power3.out' }, .45);
+    t.from($$('.mrow .neg', s), { scaleX: 0, duration: 1.1, ease: 'power3.out' }, .45);
+    t.from($$('.assets i', s), { scaleY: 0, duration: 1, stagger: .15, ease: 'power3.out' }, .45);
+    t.from($$('.meter .seg i.f, .tl div', s), { autoAlpha: 0, duration: .2, stagger: .03 }, .5);
+    $$('[data-count]', s).forEach(el => {
+      const end = +el.dataset.count, o = { v: 0 };
+      t.to(o, { v: end, duration: 1.3, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(el, o.v); } }, .4);
+    });
+    return t;
+  };
+
+  /* ---------- navigation ---------- */
+  const go = i => {
+    i = Math.max(0, Math.min(N - 1, i));
+    if (i === cur && slides[i].classList.contains('on')) return;
+    if (t0 === null && i !== 0) t0 = performance.now();
+    if (tl) tl.progress(1).kill();
+    slides[cur].classList.remove('on');
+    cur = i;
+    slides[cur].classList.add('on');
+    const st = $('.stage', slides[cur]); if (st) st.scrollTop = 0;
+    hud(cur);
+    history.replaceState(null, '', '#' + (cur + 1));
+    tl = reveal(slides[cur]);
+  };
+
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(N - 1);
+  });
+  prevBtn.addEventListener('click', () => go(cur - 1));
+  nextBtn.addEventListener('click', () => go(cur + 1));
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+  let sx = null;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+
+  /* ---------- start: loader, then the slide in the URL ---------- */
+  const start = () => {
+    fitWords();
+    const h = parseInt(location.hash.slice(1), 10);
+    slides[0].classList.remove('on');
+    cur = 0;
+    go(Number.isFinite(h) ? h - 1 : 0);
+  };
+  const loader = $('#loader'), lc = $('#loaderCount');
+  const done = () => { loader.style.display = 'none'; start(); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    if (!motion) return done();
+    const o = { v: 0 };
+    G.timeline({ onComplete: done })
+      .to(o, { v: 100, duration: 1, ease: 'power2.inOut', onUpdate: () => { lc.textContent = String(Math.round(o.v)).padStart(3, '0'); } })
+      .to(loader, { autoAlpha: 0, duration: .4 });
+  });
+})();
+</script>
+</body>
+</html>

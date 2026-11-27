@@ -1,0 +1,6 @@
+PRESENTAZIONE GOPRO · PARTE 1 · HOW THE INVENTOR LOST ITS MARKET
+
+Apri index.html con un browser moderno (frecce, spazio o pulsanti per navigare).
+Stesso design system del deck Business Model Canvas, tutte le slide su sfondo nero.
+Funziona offline: font in fonts/, GSAP e SplitText in vendor/, licenze in licenze/.
+Aggiungi ?still all'indirizzo per vedere le slide senza animazioni (utile per stampa/PDF).
