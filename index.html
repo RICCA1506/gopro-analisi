@@ -76,7 +76,7 @@ p{margin:0}
 .brand:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .prog{display:flex;gap:3px}
 .prog button{all:unset;cursor:pointer;width:18px;height:10px;border:1px solid rgba(255,255,255,.5);border-radius:2px;transition:background .35s,border-color .35s}
-.prog button.sec{margin-left:9px}
+.prog button.sec{margin-left:14px}
 .prog button.done{background:rgba(255,255,255,.5)}
 .prog button.on{background:var(--blue);border-color:var(--blue)}
 .prog button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -451,7 +451,7 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
 <div class="deck" id="deck">
 
 <!-- 1 · title -->
-<section class="slide hero on" data-where="GoPro · How the inventor lost its market" aria-label="Opening">
+<section data-sec="intro" class="slide hero on" data-where="GoPro · How the inventor lost its market" aria-label="Opening">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>External and internal analysis</p>
     <div class="hero-body">
@@ -473,7 +473,7 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
 </section>
 
 <!-- 2 · share collapse -->
-<section class="slide" data-where="01 · Introduction · Market share" aria-label="GoPro went from 84% to 18% of the market">
+<section data-sec="intro" class="slide" data-where="01 · Introduction · Market share" aria-label="GoPro went from 84% to 18% of the market">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>01 · Introduction</p>
     <h2 data-split>GoPro went from 84%<br>to 18% of the market</h2>
@@ -495,7 +495,7 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
 </section>
 
 <!-- 3 · market grew, GoPro shrank -->
-<section class="slide" data-where="01 · Introduction · Market vs GoPro" aria-label="The market kept growing while GoPro shrank">
+<section data-sec="intro" class="slide" data-where="01 · Introduction · Market vs GoPro" aria-label="The market kept growing while GoPro shrank">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>01 · Introduction</p>
     <h2 data-split>The market kept growing<br>while GoPro shrank</h2>
@@ -521,7 +521,7 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
 </section>
 
 <!-- 4 · name vs brand -->
-<section class="slide" data-where="01 · Introduction · The brand" aria-label="Buyers stopped paying more for the GoPro name">
+<section data-sec="intro" class="slide" data-where="01 · Introduction · The brand" aria-label="Buyers stopped paying more for the GoPro name">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>01 · Introduction</p>
     <h2 data-split>Buyers stopped paying more<br>for the GoPro name</h2>
@@ -538,7 +538,7 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
 </section>
 
 <!-- 5 · the deal -->
-<section class="slide" data-where="01 · Introduction · Survival" aria-label="GoPro's survival depends on the Starman Optical merger">
+<section data-sec="intro" class="slide" data-where="01 · Introduction · Survival" aria-label="GoPro's survival depends on the Starman Optical merger">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>01 · Introduction</p>
     <h2 data-split>GoPro’s survival depends on<br>the Starman Optical merger</h2>
@@ -568,22 +568,8 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
   </div></div>
 </section>
 
-<!-- 6 · divider external -->
-<section class="slide divider" data-where="02 · External analysis" aria-label="External analysis">
-  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <div class="num-wrap">
-      <p class="num" data-in>02</p>
-      <div>
-        <p class="eyebrow" data-in>External analysis</p>
-        <h2 data-split>The industry turned against its inventor</h2>
-      </div>
-    </div>
-    <p class="lede" data-in>All five forces push on GoPro now. Rivals take its volume and suppliers take its margin</p>
-  </div></div>
-</section>
-
 <!-- 8 · macro + five forces -->
-<section class="slide" data-where="02 · External · Macro factors and Five Forces" aria-label="Macro changes made all five forces push against GoPro">
+<section data-sec="ext" class="slide" data-where="02 · External · Macro factors and Five Forces" aria-label="Macro changes made all five forces push against GoPro">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>02 · Macro environment and Porter’s Five Forces</p>
     <h2 data-split>All five forces push against GoPro</h2>
@@ -598,22 +584,8 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
   </div></div>
 </section>
 
-<!-- 11 · divider internal -->
-<section class="slide divider" data-where="03 · Internal analysis" aria-label="Internal analysis">
-  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <div class="num-wrap">
-      <p class="num" data-in>03</p>
-      <div>
-        <p class="eyebrow" data-in>Internal analysis</p>
-        <h2 data-split>Rivals can copy every GoPro resource but one</h2>
-      </div>
-    </div>
-    <p class="lede" data-in>We looked at five key resources. Only the archive of user video, licensed to AI companies, passes the VRIO test</p>
-  </div></div>
-</section>
-
 <!-- 14 · VRIO -->
-<section class="slide" data-where="03 · Internal analysis · VRIO" aria-label="Only the video archive passes all four VRIO tests">
+<section data-sec="int" class="slide" data-where="03 · Internal analysis · VRIO" aria-label="Only the video archive passes all four VRIO tests">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>03 · Internal analysis · VRIO</p>
     <h2 data-split>Only the video archive passes VRIO</h2>
@@ -635,7 +607,7 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
 </section>
 
 <!-- 19 · sources -->
-<section class="slide sources" data-where="GoPro · Sources" aria-label="Sources">
+<section data-sec="src" class="slide sources" data-where="GoPro · Sources" aria-label="Sources">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>Sources</p>
     <h2 data-split>Where our numbers come from</h2>
@@ -722,7 +694,7 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
     const b = document.createElement('button');
     b.type = 'button'; b.dataset.go = i;
     b.title = b.ariaLabel = `${pad(i + 1)} ${s.getAttribute('aria-label')}`;
-    if (s.classList.contains('divider') || i === N - 2) b.className = 'sec';
+    if (i && s.dataset.sec !== slides[i - 1].dataset.sec) b.className = 'sec'; // gap between sections
     prog.append(b);
   });
   const dots = $$('button', prog);
