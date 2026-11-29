@@ -173,6 +173,21 @@ p{margin:0}
 .mini b{display:block;font:900 58px/.85 var(--display);font-stretch:56%;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mini p{font-size:15.5px;line-height:1.3;margin-top:10px}
 .glass.mini p{color:var(--soft)}
+.mini .label{margin-bottom:auto}
+.mini > b{font:900 120px/.8 var(--display);font-stretch:56%;letter-spacing:-.02em;margin:18px 0 14px}
+.mini > p:not(.label){font-size:20px;line-height:1.35;margin-top:0}
+.deal2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;margin-top:auto}
+.deal2 > div{padding:30px 34px;display:flex;flex-direction:column}
+.deal2 .desc{font-size:24px;line-height:1.4;font-weight:500;margin:16px 0 26px;max-width:40ch}
+.deal2 .pair{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid rgba(3,8,12,.3)}
+.deal2 .pair div{padding:20px 20px 0 0}
+.deal2 .pair div + div{padding-left:24px;border-left:1px solid rgba(3,8,12,.22)}
+.deal2 .pair b{display:block;font:900 96px/.82 var(--display);font-stretch:56%;letter-spacing:-.01em}
+.deal2 .pair span{display:block;margin-top:10px;font-size:18px;font-weight:600}
+.why2 > b{font:900 120px/.8 var(--display);font-stretch:56%;margin:auto 0 14px}
+.why2 > p:not(.label):not(.alarm){font-size:20px;line-height:1.35;color:var(--soft);margin-bottom:22px}
+.why2 .alarm{padding:16px 18px;border-radius:12px;background:rgba(255,59,48,.12);display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.35}
+.why2 .alarm i{width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--rec);flex:none;animation:blink 1.2s steps(2,start) infinite}
 /* ---------- 3 · two-column contrast ---------- */
 .contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
 .contrast > div{padding:30px 34px 34px}
@@ -413,7 +428,7 @@ p{margin:0}
   .hero .cap{position:static;align-self:flex-start;margin-top:20px}
   .hero .sub{font-size:36px}
   .divider .num{font-size:160px}
-  .share,.intro2,.mini .row3,.contrast,.deal,.riv,.rig,.brand-foot,.res-foot,.fronts,.why{grid-template-columns:1fr;gap:12px}
+  .share,.intro2,.deal2,.deal2 .pair,.mini .row3,.contrast,.deal,.riv,.rig,.brand-foot,.res-foot,.fronts,.why{grid-template-columns:1fr;gap:12px}
   .collapse .big{font-size:110px}.collapse .arrow{font-size:60px;padding-bottom:10px}
   .bar{grid-template-columns:90px minmax(0,1fr) 54px}
   .kpi{grid-template-columns:1fr;gap:6px}
@@ -511,20 +526,14 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
       </div>
       <div class="ir">
         <div class="blue mini" data-in>
-          <h3>The market keeps growing</h3>
-          <div class="row3">
-            <div><b>$7.34B</b><p>worldwide, in 2025</p></div>
-            <div><b>+11.6%</b><p>a year expected until 2034</p></div>
-            <div><b>24→48%</b><p>share of video camera sales in Japan, Nov 2022 to late 2025</p></div>
-          </div>
+          <p class="label">The market</p>
+          <b>$7.34B</b>
+          <p>Worldwide in 2025, and still growing about 12% a year</p>
         </div>
         <div class="glass mini" data-in>
-          <h3>GoPro keeps shrinking</h3>
-          <div class="row3">
-            <div><b class="down">−19%</b><p>revenue in 2025, down to $652 million</p></div>
-            <div><b class="down">−$93.5M</b><p>net loss in 2025</p></div>
-            <div><b class="down">−31%</b><p>revenue in Q2 2026 vs a year before</p></div>
-          </div>
+          <p class="label">GoPro</p>
+          <b class="down">−19%</b>
+          <p>Revenue in 2025, down to $652 million, with a net loss</p>
         </div>
       </div>
     </div>
@@ -549,26 +558,20 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>01 · Introduction</p>
     <h2 data-split>Starman Optical</h2>
-    <div class="deal">
+    <div class="deal2">
       <div class="blue" data-in>
-        <p class="label">Agreed in September 2026</p>
-        <h3>The merger</h3>
-        <p class="what">Starman Optical is a US maker of optical transceivers for AI data centers. GoPro says it will keep making HERO and MAX cameras</p>
-        <div class="terms">
-          <div><b>$1.14</b><span>per share for GoPro shareholders</span></div>
-          <div><b>$285M</b><span>in cash</span></div>
+        <p class="label">The deal, agreed in September 2026</p>
+        <p class="desc">Starman Optical is a US company that makes optical transceivers for AI data centers. It agreed to merge with GoPro, and GoPro says it will keep making HERO and MAX cameras</p>
+        <div class="pair">
+          <div><b>$285M</b><span>in cash for GoPro shareholders</span></div>
           <div><b>~10%</b><span>of the new company stays with them</span></div>
-          <div><b>$92M</b><span>of debt repaid at closing</span></div>
         </div>
-        <p class="deadline"><i></i>Amended in November. Shareholders still have to vote, and the financing runs out on 31 Dec 2026</p>
+        <p class="deadline"><i></i>Shareholders still have to vote. The financing runs out on 31 Dec 2026</p>
       </div>
-      <div class="glass warn q3" data-in>
-        <p class="label">Q3 2026, without the deal</p>
-        <div style="margin-top:18px">
-          <div class="row"><b class="down">−41%</b><p>revenue, now $96.2 million</p></div>
-          <div class="row"><b class="down">−$85.8M</b><p>net loss in one quarter</p></div>
-          <div class="row"><b>$33.5M</b><p>cash left</p></div>
-        </div>
+      <div class="glass warn why2" data-in>
+        <p class="label">Why it matters</p>
+        <b>$33.5M</b>
+        <p>Cash left at the end of Q3 2026, after another quarter of heavy losses</p>
         <p class="alarm"><i></i>If the merger fails, GoPro says it may have to cease operations or seek bankruptcy protection</p>
       </div>
     </div>
