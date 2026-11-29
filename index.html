@@ -155,6 +155,24 @@ p{margin:0}
 .japan{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
 .japan b{font:900 44px/1 var(--display);font-stretch:58%}
 
+.intro2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:auto}
+.intro2 .il,.intro2 .ir{display:flex;flex-direction:column;gap:12px;min-width:0}
+.intro2 .il > div:first-child{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.intro2 .collapse .big{font-size:150px}
+.intro2 .collapse .arrow{font-size:70px;padding-bottom:14px}
+.intro2 .il > div:first-child .label{margin-top:14px}
+.intro2 .bars{padding:20px 24px;gap:10px}
+.intro2 .bar b{font-size:32px}
+.intro2 .bar .track{height:20px}
+.intro2 .japan{padding-top:12px}
+.intro2 .japan b{font-size:36px}
+.mini{flex:1;padding:22px 26px;display:flex;flex-direction:column}
+.mini h3{font-size:38px;font-weight:900;font-stretch:58%;margin-bottom:auto;padding-bottom:16px}
+.mini .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);padding-top:16px}
+.blue.mini .row3{border-color:rgba(3,8,12,.22)}
+.mini b{display:block;font:900 58px/.85 var(--display);font-stretch:56%;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini p{font-size:15.5px;line-height:1.3;margin-top:10px}
+.glass.mini p{color:var(--soft)}
 /* ---------- 3 · two-column contrast ---------- */
 .contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
 .contrast > div{padding:30px 34px 34px}
@@ -395,7 +413,7 @@ p{margin:0}
   .hero .cap{position:static;align-self:flex-start;margin-top:20px}
   .hero .sub{font-size:36px}
   .divider .num{font-size:160px}
-  .share,.contrast,.deal,.riv,.rig,.brand-foot,.res-foot,.fronts,.why{grid-template-columns:1fr;gap:12px}
+  .share,.intro2,.mini .row3,.contrast,.deal,.riv,.rig,.brand-foot,.res-foot,.fronts,.why{grid-template-columns:1fr;gap:12px}
   .collapse .big{font-size:110px}.collapse .arrow{font-size:60px;padding-bottom:10px}
   .bar{grid-template-columns:90px minmax(0,1fr) 54px}
   .kpi{grid-template-columns:1fr;gap:6px}
@@ -472,48 +490,41 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
   </div></div>
 </section>
 
-<!-- 2 · share collapse -->
-<section data-sec="intro" class="slide" data-where="01 · Introduction · Market share" aria-label="GoPro went from 84% to 18% of the market">
+<!-- 2 · share collapse + market vs GoPro -->
+<section data-sec="intro" class="slide" data-where="01 · Introduction · Market share" aria-label="GoPro fell from 84% to 18% in a growing market">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>01 · Introduction</p>
-    <h2 data-split>GoPro went from 84%<br>to 18% of the market</h2>
-    <div class="share">
-      <div data-in>
-        <div class="collapse"><span class="big from">84%</span><span class="arrow">→</span><span class="big to" data-count="18" data-suf="%">18%</span></div>
-        <p class="label">GoPro share of global action camera revenue, 2022 to 2025</p>
-      </div>
-      <div class="glass bars" data-in>
-        <p class="label">Global revenue share, first nine months of 2025</p>
-        <div class="bar"><span>DJI</span><div class="track"><i style="--v:66"></i></div><b>66%</b></div>
-        <div class="bar me"><span>GoPro</span><div class="track"><i style="--v:18"></i></div><b>18%</b></div>
-        <div class="bar"><span>Insta360</span><div class="track"><i style="--v:13"></i></div><b>13%</b></div>
-        <div class="japan"><p class="label">In Japan, units sold</p><b>75.5% <span class="arrow">→</span> <span class="down">9.6%</span></b></div>
-        <p class="label" style="text-align:right">May 2023 to Nov 2025</p>
-      </div>
-    </div>
-  </div></div>
-</section>
-
-<!-- 3 · market grew, GoPro shrank -->
-<section data-sec="intro" class="slide" data-where="01 · Introduction · Market vs GoPro" aria-label="The market kept growing while GoPro shrank">
-  <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
-    <p class="eyebrow" data-in>01 · Introduction</p>
-    <h2 data-split>The market kept growing<br>while GoPro shrank</h2>
-    <div class="contrast">
-      <div class="blue" data-in>
-        <h3>Action camera market</h3>
-        <div class="kpis">
-          <div class="kpi"><b data-count="7.34" data-dec="2" data-pre="$" data-suf="B">$7.34B</b><p>worldwide, in 2025</p></div>
-          <div class="kpi"><b>+11.6%</b><p>a year expected until 2034</p></div>
-          <div class="kpi"><b>24→48%</b><p>share of all video camera sales in Japan, Nov 2022 to late 2025</p></div>
+    <h2 data-split style="font-size:80px">GoPro fell from 84% to 18% in a growing market</h2>
+    <div class="intro2">
+      <div class="il">
+        <div data-in>
+          <div class="collapse"><span class="big from">84%</span><span class="arrow">→</span><span class="big to" data-count="18" data-suf="%">18%</span></div>
+          <p class="label">GoPro share of global action camera revenue, 2022 to 2025</p>
+        </div>
+        <div class="glass bars" data-in>
+          <p class="label">Global revenue share, first nine months of 2025</p>
+          <div class="bar"><span>DJI</span><div class="track"><i style="--v:66"></i></div><b>66%</b></div>
+          <div class="bar me"><span>GoPro</span><div class="track"><i style="--v:18"></i></div><b>18%</b></div>
+          <div class="bar"><span>Insta360</span><div class="track"><i style="--v:13"></i></div><b>13%</b></div>
+          <div class="japan"><p class="label">Japan, units sold, May 2023 to Nov 2025</p><b>75.5% <span class="arrow">→</span> <span class="down">9.6%</span></b></div>
         </div>
       </div>
-      <div class="glass" data-in>
-        <h3>GoPro</h3>
-        <div class="kpis">
-          <div class="kpi"><b class="down">−19%</b><p>revenue in 2025, down to $652 million</p></div>
-          <div class="kpi"><b class="down" data-count="93.5" data-dec="1" data-pre="−$" data-suf="M">−$93.5M</b><p>net loss in 2025</p></div>
-          <div class="kpi"><b class="down">−31%</b><p>revenue in Q2 2026 vs a year before</p></div>
+      <div class="ir">
+        <div class="blue mini" data-in>
+          <h3>The market keeps growing</h3>
+          <div class="row3">
+            <div><b>$7.34B</b><p>worldwide, in 2025</p></div>
+            <div><b>+11.6%</b><p>a year expected until 2034</p></div>
+            <div><b>24→48%</b><p>share of video camera sales in Japan, Nov 2022 to late 2025</p></div>
+          </div>
+        </div>
+        <div class="glass mini" data-in>
+          <h3>GoPro keeps shrinking</h3>
+          <div class="row3">
+            <div><b class="down">−19%</b><p>revenue in 2025, down to $652 million</p></div>
+            <div><b class="down">−$93.5M</b><p>net loss in 2025</p></div>
+            <div><b class="down">−31%</b><p>revenue in Q2 2026 vs a year before</p></div>
+          </div>
         </div>
       </div>
     </div>
@@ -538,10 +549,10 @@ html:not(.js) .slide{position:relative;visibility:visible;min-height:100vh}
 </section>
 
 <!-- 5 · the deal -->
-<section data-sec="intro" class="slide" data-where="01 · Introduction · Survival" aria-label="GoPro's survival depends on the Starman Optical merger">
+<section data-sec="intro" class="slide" data-where="01 · Introduction · Survival" aria-label="Starman Optical">
   <div class="stage"><div class="vf"><i></i><i></i><i></i><i></i></div><div class="content">
     <p class="eyebrow" data-in>01 · Introduction</p>
-    <h2 data-split>GoPro’s survival depends on<br>the Starman Optical merger</h2>
+    <h2 data-split>Starman Optical</h2>
     <div class="deal">
       <div class="blue" data-in>
         <p class="label">Agreed in September 2026</p>
